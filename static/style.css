@@ -1,0 +1,231 @@
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    position: relative;
+    background-color: black;
+}
+
+.simple-barchart {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background-color: rgb(255 255 255);
+    padding: 10px;
+    border-radius: 10px;
+}
+
+
+.top-right {
+    position: absolute;
+    width: 200px;
+    height: 200px;            
+    background-color: yellow;
+    top: 10px;
+    right: 10px;
+}
+
+.center {
+    position: absolute;
+    width: 200px;
+    height: 200px;            
+    background-color: blue;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.bottom-left {
+    position: absolute;
+    width: 200px;
+    height: 200px;            
+    background-color: green;
+    bottom: 10px;
+    left: 10px;
+}
+
+.top-flex{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    height: auto;
+    margin-bottom: 5px;
+    padding: 5px;
+    border: 1px solid rgb(148, 148, 180);
+    border-radius: 10px;
+    background-color: #414450;
+    
+}
+
+.top-flex div{
+    justify-content: right;
+    text-align: right;
+    font-size: 13px;
+}
+
+.heading-div{
+    text-align: left;
+}
+
+.table-container{
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    width: 510px;
+    height: auto;
+    background-color: rgb(255, 255, 255);
+    padding: 10px;    
+}
+
+.oichart-container{
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    width: 1110px;
+    height: 470px;
+    background-color: rgb(50 49 49);
+    padding: 10px;    
+    border-radius: 10px;
+}
+
+.prem-tbl-container{
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    width: 1110px;
+    height: 90px;
+    background-color: rgb(255, 255, 255);
+    /* background-color: orange; */
+    padding: 10px;    
+    border-radius: 10px;
+}
+
+
+table {
+  /* width: 100%; Full width table */
+  border-collapse: collapse; /* Collapses borders into a single, clean line */
+  /* margin: 20px 0; Adds space above and below the table */
+  font-family: Arial, sans-serif;
+  font-size: small;
+}
+
+/* Styles all table cells (header and data) */
+th, td {
+  /* padding: 12px; Space between content and cell border */
+  text-align: left; /* Aligns text to the left */
+  border: 1px solid #ddd; /* Light border for all cells */
+}
+
+/* Styles the table body section specifically */
+tbody {
+  color: #6e6868; /* Text color for body */
+}
+
+
+/* Adds a hover effect to rows in the tbody */
+tbody tr:hover {
+  background-color: #e3dc25; /* Color change on hover */
+}
+
+button{
+    height: 30px;
+    border-radius: 5px;
+}
+
+.fixed-table {
+  table-layout: fixed; /* Forces fixed sizing */
+  width: 1000px;       /* Total table width */
+  border-collapse: collapse;
+}
+
+.fixed-table td {
+  width: 49px;         /* Individual cell width (1000px / 20) */
+  height: 40px;        /* Fixed row height */
+  border: 1px solid #ccc;
+  text-align: center;
+  overflow: hidden;    /* Prevents content from breaking layout */
+}
+
+.chg-high {
+    background-color: yellow;
+}
+
+canvas {
+    background-color: #1e1e1e;
+    border-radius: 10px;
+}
+
+h3{
+    color: #c7b2b2;
+}
+
+
+/* sferergdgdfgdfdfgdfgdfgdgf */
+
+
+.strikePrice-table-container {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    max-height: 600px;   /* Optional vertical scroll */
+}
+
+.strikePrice-table-container table {
+    border-collapse: collapse;
+    white-space: nowrap; /* Prevent wrapping */
+    min-width: max-content;
+}
+
+.strikePrice-table-container th,
+.strikePrice-table-container td {
+    border: 1px solid #ddd;
+    padding: 6px 10px;
+    text-align: center;
+}
+
+.strikePrice-table-container th {
+    background-color: #0078D4;
+    color: white;
+
+    /* Rotate Text Up */
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    height: 60px;
+    min-width: 30px;
+    text-align: center;
+    vertical-align: bottom;
+    white-space: nowrap;
+    
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+/* .strikePrice-table-container tr:nth-child(even) {
+    background-color: #f9f9f9;
+} */
+
+
+/* Sticky Strike Price Column */
+.strikePrice-table-container th + First Column */.strikePrice-table-container th:first-child,
+.strikePrice-table-container th:first-child {
+    background-color: #0078D4;
+    color: white;
+    z-index: 5;
+}
+.strikePrice-table-container td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    background-color: #ffffff;
+    font-weight: bold;
+}
+
+
+/* .strikePrice-table-container tr:hover {
+    background-color: #d43ee1;
+} */
+
