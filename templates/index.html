@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Data Analysis{% endblock %}</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+    <!-- <script src="https://cdn.bokeh.org/bokeh/release/bokeh-3.9.0.min.js"></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+
+    <!-- ChgOI & TotalOI- CROWED IN EACH STRIKE PRICE -->
+    <div class="oichart-container" style="top: 50px; left: 50px; margin: auto; display: flex; flex-direction: column;">
+        
+        <!-- Row 1: Headers Side-by-Side -->
+        <div style="display: flex; justify-content: space-between; width: 1020px; margin: 0 auto; gap:20px">
+            <div class="top-flex" style="width: 500px; display: flex; align-items: center; gap: 10px;">
+                <button onclick="getOptionChainData_ChgOI('getOptionChainData','chgoi_chart','msg-sts_07')">R</button>
+                <h3>Change OI Data</h3>
+                <p id="msg-sts_07">Not Yet Started</p>
+            </div>
+            
+            <div class="top-flex" style="width: 500px; display: flex; align-items: center; gap: 10px;">
+                <button onclick="getOptionChainData_OI('getOptionChainData','oi_chart','msg-sts_08')">R</button>
+                <h3>Total OI Data</h3>
+                <p id="msg-sts_08">Not Yet Started</p>
+            </div>
+        </div>
+
+        <!-- Row 2: Canvases Side-by-Side -->
+        <div style="display: flex; justify-content: space-between; width: 1020px; margin: 0 auto; gap:20px">
+            <div style="width: 500px;">
+                <canvas id="chgoi_chart" style="height: 400px; width: 100%;"></canvas>
+            </div>
+
+            <div style="width: 500px;">
+                <canvas id="oi_chart" style="height: 400px; width: 100%;"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- CHG-OI TIME SERIES DATA -->
+    <div class="oichart-container" style="top: 600px; left: 50px;margin: auto;" >
+        <div class="top-flex">
+            <button onclick="getChgOI_timely_Data_TOTAL('getChgOITimeSeriesData_TOTAL','chgOI_timelydata_TOTAL','msg-sts_09')">R</button>
+            <!-- <button onclick="chgOI_timely_fetch_TOTAL()">R</button> -->
+            <h3>Change OI - Time Series</h3>
+            <p id="msg-sts_09">Not Yet Started</p>
+        </div>
+        <div>
+            <canvas id="chgOI_timelydata_TOTAL" style="height: 400px;"></canvas>
+        </div>
+    </div>
+
+    <!-- PARTICULAR STRIKE'S CHG-OI TIME SERIES DATA -->
+    <div class="oichart-container" style="top: 1200px; left: 50px;margin: auto;" >
+        <div class="top-flex">
+            <button onclick="getChgOI_timely_Data_FULL('getChgOITimeSeriesData_FULL','chgOI_timelydata_FULL','msg-sts_06')">R</button>
+            <!-- <button onclick="chgOI_timely_fetch_FULL()">R</button> -->
+            <h3>Change OI - Time Series (PARTICULAR STRIKE)</h3>
+            <form action="{{url_for('getChgOITimeSeriesData_FULL')}}" method="post">
+                <div style="background-color: yellow; display: flex;">
+                    <h4>StrikePrice:</h4>
+                    <input style="border-radius: 10px;" type="text" name="particularStrikePrice" id="particularStrikePrice">
+                    <input style="border-radius: 10px;" type="submit" value="View New Strike Data">
+                </div>
+                <!-- <button onclick="selectedStrikPriceAPI_func()">Change Date</button> -->
+            </form>
+            <p id="msg-sts_06">Not Yet Started</p>
+        </div>
+        <div>
+            <canvas id="chgOI_timelydata_FULL" style="height: 400px;"></canvas>
+        </div>
+    </div>
+
+
+    <!-- CHANGE OI - CALL & PUT SHARE% -->
+    <div class="oichart-container" style="top: 1800px; left: 50px;margin: auto;" >
+        <div class="top-flex">
+            <button onclick="getChgOI_timely_Data_SHAREPERCT('getChgOITimeSeriesData_SHAREPERCT','chgOI_sharePercentage','msg-sts_02')">R</button>
+            <!-- <button onclick="chgOI_timely_fetch_FULL()">R</button> -->
+            <h3 style="color: cyan;"> ==SHARE %== &emsp;&emsp;&emsp;&emsp;CALL & PUT CHG-OI</h3>
+            <p id="msg-sts_02">Not Yet Started</p>
+        </div>
+        <div>
+            <canvas id="chgOI_sharePercentage" style="height: 400px;"></canvas>
+        </div>
+    </div>
+
+    
+    <!-- NIFTY50 STOCKS BUY-SELL COUNT TREND (TIME SERIES) 
+    <div class="oichart-container" style="top: 2400px; left: 50px;margin: auto;" >
+        <div class="top-flex">
+            <button onclick="nifty50_Stocs_BSTrend_jsFunc('nifty50_StocksBuySell_Count','nifty50_Stocs_BSTrend_canvas','msg-sts_05')">R</button>
+            <h3>NIFTY50 STOCKS ==>  (BUY/SELL TREND)</h3>
+            <h5 style="color: yellow;">may not be accurate while RETRACEMENT</h5>
+            <p id="msg-sts_05">Not Yet Started</p>
+        </div>
+        <div>
+            <canvas id="nifty50_Stocs_BSTrend_canvas" style="height: 400px;"></canvas>
+        </div>
+    </div> -->
+    
+    <!-- CALL CHANGE OI - TIME SERIES TABLE -->
+    <!-- <div class="oichart-container" style="top: 3000px; left: 50px;margin: auto; height: 320px;" >
+        <div class="top-flex">
+            <button onclick="loadCallOITable('ce_Table_timeSeries','call_ChangeOI_timeSeries_Table','msg-sts_04')">R</button>
+            <h3>CALL STRIKE PRICE - TABLE VIEW</h3>
+            <p id="msg-sts_04">Not Yet Started</p>
+        </div>
+        <div id="call_ChangeOI_timeSeries_Table" style="height: 250px;" class="strikePrice-table-container">
+        </div>
+    </div> -->
+
+
+    <!-- PUT CHANGE OI - TIME SERIES TABLE -->
+    <!-- <div class="oichart-container" style="top: 3400px; left: 50px;margin: auto; height: 320px;" >
+        <div class="top-flex">
+            <button onclick="loadPutOITable('pe_Table_timeSeries','put_ChangeOI_timeSeries_Table','msg-sts_03')">R</button>
+            <h3>PUT STRIKE PRICE - TABLE VIEW</h3>
+            <p id="msg-sts_03">Not Yet Started</p>
+        </div>
+        <div id="put_ChangeOI_timeSeries_Table" style="height: 250px;" class="strikePrice-table-container">
+        </div>
+    </div>     -->
+
+
+    <!-- CALL & PUT CHANGE OI - (BUY/SELL REMARK) TIME SERIES TABLE -->
+    <!-- <div class="oichart-container" style="top: 3800px; left: 50px;margin: auto; height: 320px;" >
+        <div class="top-flex">
+            <button onclick="load_CEPE_remarkTable('cepe_Signal_table_timeseries','cepeSIGNAL_HTML_TABLE','msg-sts_01')">R</button>
+            <h3>CALL-PUT (BUY/SELL) - TABLE VIEW</h3>
+            <p id="msg-sts_01">Not Yet Started</p>
+        </div>
+        <div id="cepeSIGNAL_HTML_TABLE" style="height: 250px;" class="strikePrice-table-container">
+        </div>
+    </div>     -->
+
+    <!-- ChgOI - CROWED IN EACH STRIKE PRICE -->
+    <!-- <div class="oichart-container" style="top: 1050px; left: 50px;margin: auto; flex-direction: row; ">
+        <div class="top-flex" style="width: 520px;">
+            <button onclick="getOptionChainData_ChgOI('getOptionChainData','chgoi_chart','msg-sts_07')">R</button>
+            <h3>Change OI Data</h3>
+            <p id="msg-sts_07">Not Yet Started</p>
+        </div>
+        
+        <div class="top-flex" style="width: 520px;">
+            <button onclick="getOptionChainData_OI('getOptionChainData','oi_chart','msg-sts_08')">R</button>
+            <h3>OI Data</h3>
+            <p id="msg-sts_08">Not Yet Started</p>
+        </div>
+        <br>
+        <div style="width: 500px;">
+            <canvas id="chgoi_chart" style="height: 400px;"></canvas>
+        </div>
+
+        <div style="width: 500px;">
+            <canvas id="oi_chart" style="height: 400px;"></canvas>
+        </div>
+
+    </div> -->
+
+
+
+
+    <!-- OI - CROWED IN EACH STRIKE PRICE -->
+    <!-- <div class="oichart-container" style="top: 1050px; left: 50px;margin: auto;">
+        <div class="top-flex" style="width: 520px;">
+            <button onclick="getOptionChainData_OI('getOptionChainData','oi_chart','msg-sts_08')">R</button>
+            <h3>OI Data</h3>
+            <p id="msg-sts_08">Not Yet Started</p>
+        </div>
+        <div>
+            <canvas id="oi_chart" style="height: 400px;"></canvas>
+        </div>
+    </div> -->
+
+    <!-- Premium Table -->
+     <!-- <div class="prem-tbl-container" style="top: 1550px; left: 50px;margin: auto;">
+        <table class="fixed-table">
+        <tr>
+            <td style="width: 70px;"><b>CALL-PREM</b></td>
+            <td id="cePREM_1" style="background-color: #cfcfcf;">-</td>
+            <td id="cePREM_2" style="background-color: #cfcfcf;">-</td>
+            <td id="cePREM_3" style="background-color: #cfcfcf;">-</td>
+            <td id="cePREM_4" style="background-color: #cfcfcf;">-</td>
+            <td id="cePREM_5" style="background-color: #cfcfcf;">-</td>
+            <td id="cePREM_6" style="background-color: #cfcfcf;">-</td>
+            <td id="cePREM_7" style="background-color: #cfcfcf;">-</td>
+            <td id="cePREM_8" style="background-color: #cfcfcf;">-</td>
+            <td id="cePREM_9" style="background-color: #cfcfcf;">-</td>
+            <td id="cePREM_10" style="background-color: #cfcfcf;">-</td>
+            <td id="cePREM_11">-</td>
+            <td id="cePREM_12">-</td>
+            <td id="cePREM_13">-</td>
+            <td id="cePREM_14">-</td>
+            <td id="cePREM_15">-</td>
+            <td id="cePREM_16">-</td>
+            <td id="cePREM_17">-</td>
+            <td id="cePREM_18">-</td>
+            <td id="cePREM_19">-</td>
+            <td id="cePREM_20">-</td>
+        </tr>
+        <tr>
+            <td style="width: 70px;"><b>PUT-PREM</b></td>
+            <td id="pePREM_1">-</td>
+            <td id="pePREM_2">-</td>
+            <td id="pePREM_3">-</td>
+            <td id="pePREM_4">-</td>
+            <td id="pePREM_5">-</td>
+            <td id="pePREM_6">-</td>
+            <td id="pePREM_7">-</td>
+            <td id="pePREM_8">-</td>
+            <td id="pePREM_9">-</td>
+            <td id="pePREM_10">-</td>
+            <td id="pePREM_11" style="background-color: #cfcfcf;">-</td>
+            <td id="pePREM_12" style="background-color: #cfcfcf;">-</td>
+            <td id="pePREM_13" style="background-color: #cfcfcf;">-</td>
+            <td id="pePREM_14" style="background-color: #cfcfcf;">-</td>
+            <td id="pePREM_15" style="background-color: #cfcfcf;">-</td>
+            <td id="pePREM_16" style="background-color: #cfcfcf;">-</td>
+            <td id="pePREM_17" style="background-color: #cfcfcf;">-</td>
+            <td id="pePREM_18" style="background-color: #cfcfcf;">-</td>
+            <td id="pePREM_19" style="background-color: #cfcfcf;">-</td>
+            <td id="pePREM_20" style="background-color: #cfcfcf;">-</td>
+        </tr>
+        </table>
+     </div> -->
+
+
+    <!-- MOST ACTIVE INDEX CALL -->
+    <div class="table-container" style="top: 4200px; left: 50px;margin: auto;">
+        <div class="top-flex">
+            <button onclick="loadTable_call('most_active_index_call','msg-sts_10')">R</button>
+            <h3>Most Active Index - Call</h3>
+            <p id="msg-sts_10">Not Yet Started</p>
+        </div>
+        <div id="table_area_call">
+            <table id="dataTable_call">
+                <thead>
+                    <tr>
+                        <th>Underlying</th>
+                        <th>StrikePrice</th>
+                        <th>LTP</th>
+                        <th>Chg%</th>
+                        <!-- <th>OpenInterest</th> -->
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Rows will be inserted here by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- MOST ACTIVE INDEX PUT -->
+    <div class="table-container" style="top: 4200px; left: 640px;margin: auto;">
+        <div class="top-flex">
+            <button onclick="loadTable_put('most_active_index_put','msg-sts_11')">R</button>
+            <h3>Most Active Index - Put</h3>
+            <p id="msg-sts_11">Not Yet Started</p>
+        </div>
+        <div id="table_area_call">
+            <table id="dataTable_put">
+                <thead>
+                    <tr>
+                        <th>Underlying</th>
+                        <th>StrikePrice</th>
+                        <th>LTP</th>
+                        <th>Chg%</th>
+                        <!-- <th>OpenInterest</th> -->
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Rows will be inserted here by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    </div>
+    <!-- NIFTY50 - ACTIVE DECLINE CHART -->
+    <!-- <div class="simple-barchart" style="top: 50px; left: 50px;">
+        <div class="heading-div"><b>NIFTY-50</b></div>
+        <div class="top-flex">
+            <button onclick="updateChart('nifty50__activedecline','nifty-activedecline-chart','msg-sts_01','msg-sts_01_bar1','msg-sts_01_bar2')">R</button>
+            <div style="width: 200px;height: 40px;">
+                <p id="msg-sts_01">Not Yet Loaded</p>
+            </div>
+        </div>
+        <div class="chart-area">
+            <canvas id="nifty-activedecline-chart"></canvas>
+        </div>
+        <div class="top-flex" style="justify-content: space-around;">
+            <div id="msg-sts_01_bar1" style="font-size: 20px;">-</div>
+            <div id="msg-sts_01_bar2" style="font-size: 20px;">-</div>
+        </div>
+    </div> -->
+
+    <!-- NIFTY50 - GAINERS LOSERS CHART -->
+    <!-- <div class="simple-barchart" style="top: 50px; left: 310px;">
+        <div class="heading-div">&nbsp;</div>
+        <div class="top-flex">
+            <button onclick="updateChart('nifty50__gainerslosers','nifty-gainerslosers-chart','msg-sts_02','msg-sts_02_bar1','msg-sts_02_bar2')">R</button>
+            <div style="width: 200px;height: 40px;">
+                <p id="msg-sts_02">Not Yet Loaded</p>
+            </div>
+        </div>
+        <div class="chart-area">
+            <canvas id="nifty-gainerslosers-chart"></canvas>
+        </div>
+        <div class="top-flex" style="justify-content: space-around;">
+            <div id="msg-sts_02_bar1" style="font-size: 20px;">-</div>
+            <div id="msg-sts_02_bar2" style="font-size: 20px;">-</div>
+        </div>        
+    </div>     -->
+
+    <!-- FNO - ACTIVE DECLINE CHART -->
+    <!-- <div class="simple-barchart" style="top: 50px; left: 640px;">
+        <div class="heading-div"><b>F&O</b></div>
+        <div class="top-flex">
+            <button onclick="updateChart('fno__activedecline','fno-activedecline-chart','msg-sts_03','msg-sts_03_bar1','msg-sts_03_bar2')">R</button>
+            <div style="width: 200px;height: 40px;">
+                <p id="msg-sts_03">Not Yet Loaded</p>
+            </div>
+        </div>
+        <div class="chart-area">
+            <canvas id="fno-activedecline-chart"></canvas>
+        </div>
+        <div class="top-flex" style="justify-content: space-around;">
+            <div id="msg-sts_03_bar1" style="font-size: 20px;">-</div>
+            <div id="msg-sts_03_bar2" style="font-size: 20px;">-</div>
+        </div>                
+    </div> -->
+
+    <!-- FNO - GAINERS LOSERS CHART -->
+    <!-- <div class="simple-barchart" style="top: 50px; left: 910px;">
+        <div class="heading-div">&nbsp;</div>
+        <div class="top-flex">
+            <button onclick="updateChart('fno__gainerslosers','fno-gainerslosers-chart','msg-sts_04','msg-sts_04_bar1','msg-sts_04_bar2')">R</button>
+            <div style="width: 200px;height: 40px;">
+                <p id="msg-sts_04">Not Yet Loaded</p>
+            </div>
+        </div>
+        <div class="chart-area">
+            <canvas id="fno-gainerslosers-chart"></canvas>
+        </div>
+        <div class="top-flex" style="justify-content: space-around;">
+            <div id="msg-sts_04_bar1" style="font-size: 20px;">-</div>
+            <div id="msg-sts_04_bar2" style="font-size: 20px;">-</div>
+        </div>                
+    </div>     -->
+
+
+    <script src="{{url_for('static',filename='script.js')}}"></script>
+
+</body>
+</html>
